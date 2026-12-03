@@ -1,58 +1,104 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# RESTful API To-Do List
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Layanan **RESTful API To-Do List** berbasis **Laravel 13** untuk mengelola daftar tugas pribadi secara aman, lengkap dengan autentikasi token, otorisasi per-sumber daya, validasi, serta pengujian otomatis.
 
-## About Laravel
+> **Laporan lengkap praktikum: [Buka `report.md`](report.md)**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Data Diri
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Keterangan | Detail |
+| :--- | :--- |
+| **Nama** | Ananda Syahfa Azzara |
+| **NIM** | 362558302008 |
+| **Program Studi** | Sarjana Terapan Teknologi Rekayasa Perangkat Lunak (TRPL) |
+| **Jurusan** | Bisnis dan Informatika |
+| **Institusi** | Politeknik Negeri Banyuwangi |
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Tech Stack
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Komponen | Teknologi |
+| :--- | :--- |
+| Framework | Laravel 13 |
+| Autentikasi | Laravel Sanctum (Personal Access Token) |
+| Database | MySQL / MariaDB (ServBay) |
+| Pengujian otomatis | PHPUnit |
+| Pengujian manual | Thunder Client (VS Code) |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Fitur Utama
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. **Autentikasi** berbasis token menggunakan Laravel Sanctum.
+2. **Otorisasi** tingkat sumber daya dengan Laravel Policy (mencegah IDOR).
+3. **CRUD** To-Do dengan Eloquent ORM dan respons JSON terstandar.
+4. **Validasi** terpisah menggunakan Form Request.
+5. **Unit Testing** untuk logika model dan policy.
+6. **Integration Testing** untuk alur HTTP end-to-end terhadap database.
+
+---
+
+## Ringkasan Endpoint
+
+| Method | Endpoint | Auth | Fungsi |
+| :---: | :--- | :---: | :--- |
+| `POST` | `/api/register` | ❌ | Registrasi akun dan token akses |
+| `POST` | `/api/login` | ❌ | Login dan penerbitan token |
+| `POST` | `/api/logout` | ✅ | Mencabut token aktif |
+| `GET` | `/api/todos` | ✅ | Daftar To-Do milik pengguna |
+| `POST` | `/api/todos` | ✅ | Membuat To-Do baru |
+| `GET` | `/api/todos/{id}` | ✅ | Detail satu To-Do |
+| `PUT` | `/api/todos/{id}` | ✅ | Memperbarui To-Do |
+| `DELETE` | `/api/todos/{id}` | ✅ | Menghapus To-Do |
+
+---
+
+## Cara Memakai API
+
+Sertakan header berikut pada setiap permintaan:
+
+| Header | Nilai | Keterangan |
+| :--- | :--- | :--- |
+| `Accept` | `application/json` | Agar error validasi (`422`) dan otorisasi (`403`) selalu berbentuk JSON |
+| `Authorization` | `Bearer <token>` | Wajib untuk endpoint bertanda ✅, token didapat dari `/api/register` atau `/api/login` |
+
+---
+
+## Cara Menjalankan
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/anandasyahfa/todo-api-praktikum.git
+cd todo-api-praktikum
+composer install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Atur koneksi database di file `.env` (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`), lalu jalankan:
 
-## Contributing
+```bash
+php artisan migrate
+php artisan test
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Hasil Pengujian Otomatis
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Perintah `php artisan test` menghasilkan **10 test lulus (25 assertions)** dalam `1.87 s`.
 
-## Security Vulnerabilities
+| Suite | Jumlah Test | Hasil |
+| :--- | :---: | :---: |
+| `Tests\Unit\TodoUnitTest` | 3 | ✅ Lulus |
+| `Tests\Feature\TodoIntegrationTest` | 5 | ✅ Lulus |
+| `ExampleTest` (Unit dan Feature, bawaan Laravel) | 2 | ✅ Lulus |
+| **Total** | **10** | **10 passed** |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Dokumentasi
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Penjelasan implementasi, bukti pengujian manual (9 tahap Thunder Client), bukti pengujian otomatis (PHPUnit, 10 test lulus), dan analisis hasil tersedia di **[report.md](report.md)**.

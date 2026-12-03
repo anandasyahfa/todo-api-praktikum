@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreTodoRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'title' => 'required|string|min:3|max:150',
+            'description' => 'nullable|string|max:1000',
+            'is_completed' => 'sometimes|boolean',
+        ];
+    }
+}
